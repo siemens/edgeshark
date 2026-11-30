@@ -20,8 +20,8 @@ simple click. Edgeshark additionally is
 [KinD](https://github.com/kubernetes-sigs/kind)-aware and supports further
 container engines, such as containerd.
 
-[![wiring](images/thumb-wiring.png)](docs/_images/teaser-wiring.png)
-[![communication details](images/thumb-comm-details.png)](docs/_images/teaser-comm-details.png)
+[![wiring](images/thumb-wiring.png)](_docs/_images/teaser-wiring.png)
+[![communication details](images/thumb-comm-details.png)](_docs/_images/teaser-comm-details.png)
 
 Learn more about what Edgeshark has on offer from our [Edgeshark online
 manual](https://siemens.github.io/edgeshark).
@@ -122,28 +122,32 @@ repositories:
 
 ## Working on the Manual
 
-The Edgeshark manual uses [docsify](https://docsify.js.org/) so there is no need
-for processing the documentation files first. Instead, they can be directly
-copied one-to-one to a place from where they can be served as-is, such as the
-[Edgeshark live manual on github.com](https://siemens.github.io/edgeshark).
+The Edgeshark manual in [`_docs/`](_docs/) uses [docsify](https://docsify.js.org/)
+so there is no need for processing the documentation files first. Instead, they
+can be directly copied one-to-one to a place from where they can be served
+as-is, such as the [Edgeshark live manual](https://siemens.github.io/edgeshark).
+The [docs](.github/workflows/docs.yaml) workflow publishes the manual on GitHub
+Pages whenever changes to it reach the `main` branch; the repository's Pages
+source needs to be set to "GitHub Actions" for this.
 
-When working on the documentation, simply serve the manual artifacts as-is in
-order to see an automatically updating live "preview" (which actually is quite
-"what you see is what you get" in this case):
+When working on the documentation, the dev container automatically serves the
+manual on port 3300 with an automatically updating live "preview" (which
+actually is quite "what you see is what you get" in this case). Outside the dev
+container, run instead:
 
 ```bash
 make docsify
 ```
 
 When updating or adding icons in `icons/_media/icons`, make sure to optimize and
-sync them to `docs/_media/icons`:
+sync them to `_docs/_media/icons`:
 
 ```bash
 sudo npm -g install svgo
 make icons
 ```
 
-**Do not edit** the icons in `docs/_media/icons`; edit only the "source" icons
+**Do not edit** the icons in `_docs/_media/icons`; edit only the "source" icons
 in `icons/_media/icons`.
 
 # Contributing
