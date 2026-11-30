@@ -6,7 +6,9 @@ session from Edgeshark's web UI.
 > [!NOTE] Siemens Industrial Edge users: captures can be started from the UI
 > when accessing it via the IED's reverse proxy at
 > `https://`_ied-address_`/edgeshark/`, such as when clicking on the Edgeshark
-> app tile in the IED user interface.
+> app tile in the IED user interface. As Wireshark doesn't share your
+> browser's IED login, the capture plugin v1.1.0 or later asks for your IED
+> login when the capture starts, see [Industrial Edge Login](iedlogin).
 
 ## One-Click Capture
 
@@ -17,7 +19,9 @@ fins** ![capture](_media/icons/Capture.svg ':class=mdicon :no-zoom'), like ❶ a
 ![capture buttons](_images/wiring-capture.png ':class=scrshot')
 
 Clicking or tapping these capture symbols will start Wireshark and automatically
-begin the live capture.
+begin the live capture: your web browser first asks to open the `packetflix:`
+link with Wireshark; confirm with "Open Link". (The capture plugin's installers
+and packages register the necessary `packetflix:` URL handler.)
 
 - ❶ captures **from all network interfaces** (including "lo", even if [not
   shown](settings)) of a container/containee.

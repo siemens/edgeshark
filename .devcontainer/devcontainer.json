@@ -4,11 +4,22 @@
     "features": {
         // base:ubuntu has no node, which docsify needs.
         "ghcr.io/devcontainers/features/node:2": {},
-        "ghcr.io/thediveo/devcontainer-features/docsify:1": {}
+        // serves the docsify documentation in _docs/ on port 3300.
+        "ghcr.io/thediveo/devcontainer-features/docsify:1": {
+            "port": "3300",
+            "docs-path": "_docs"
+        }
     },
     "forwardPorts": [
         3300
     ],
+    "portsAttributes": {
+        "3300": {
+            "label": "Edgeshark documentation (docsify)",
+            "onAutoForward": "silent",
+            "protocol": "http"
+        }
+    },
     "customizations": {
         "vscode": {
             "extensions": [

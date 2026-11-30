@@ -1,0 +1,47 @@
+name: 'docs'
+
+# Publishes the docsify documentation in _docs/ on GitHub Pages; requires the
+# repository's Pages source to be set to "GitHub Actions". Deploying from a
+# branch only supports the root or /docs folders. As the CNAME file is ignored
+# when deploying via Actions, the custom domain is set in the repository's Pages
+# settings instead.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '_docs/**'
+      - '.github/workflows/docs.yaml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+
+  deploy:
+    name: Deploy Documentation
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Check out documentation
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Upload documentation
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _docs/
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

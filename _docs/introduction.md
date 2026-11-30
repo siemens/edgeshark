@@ -26,12 +26,18 @@ Things you can do with Edgeshark:
   configuration.
 
 - comfortably capture live container network traffic in
-  [Wireshark](https://wireshark.org), using the [csharg external capture
-  plugin](getting-started#optional-capture-plugin) for Wireshark. This
+  [Wireshark](https://wireshark.org), using the [Containershark
+  ("cshargextcap") external capture
+  plugin](getting-started?id=optional-capture-plugin) for Wireshark. This
   Wireshark plugin is available for:
-  - Linux AMD64/x86-64 and ARM64: Alpine, AUR, Debian/Ubuntu DEB, RPM, plain binary,
-  - macOS AMD64/x86-64 and ARM64, and
-  - Windows AMD64/x86-64 and ARM64.
+  - Linux 64bit (x86, ARM): `.apk`, `.deb`, and `.rpm` packages, as well as an
+    Arch `PKGBUILD`,
+  - macOS (Intel, Apple Silicon), and
+  - Windows 64bit (x86, ARM).
+
+- on Siemens Industrial Edge devices, both the web UI and capturing are
+  protected by the device's login; the capture plugin [logs in to the
+  device](iedlogin) when necessary.
 
 One thing to note is that Edgeshark **isn't** "Wireshark **in** a container".
 That is because first and foremost, Edgeshark is a more general stand-alone
@@ -43,8 +49,9 @@ Wireshark application.
 For analysing container traffic simply use
 [Wireshark](https://www.wireshark.org/) installed into your desktop/development
 system and then [connect Wireshark to Edgeshark](capture). This can be either
-done from the web UI of Edgeshark or via our [csharg external
-capture](https://github.com/siemens/cshargextcap) plugin from inside Wireshark.
+done from the web UI of Edgeshark or via our [Containershark
+("cshargextcap")](https://siemens.github.io/cshargextcap) capture plugin from
+inside Wireshark.
 
 ## Features
 
@@ -76,7 +83,7 @@ Alas, Edgeshark features:
 - enhanced capture meta data showing the correct app container name (as opposed
   to unique ID) and correct IED host name.
 - remote capture with app container-awareness that can be started just with a
-  click/touch from the UI.
+  click/touch from the UI, also on Industrial Edge devices requiring a login.
 - REST/websocket service API for discovery and capture.
 
 ... and finally: Edgeshark is powered by ghosts, _not spectres_, lately also
