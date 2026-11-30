@@ -76,13 +76,18 @@ and its app repository directory is renamed from `edgeshark` to
 The IE app doesn't publish packetflix's port 5001; it is only reachable via the
 IED's reverse proxy at `/edgeshark/`, as configured in
 [`nginx.json`](deployments/industrial-edge/app/edgeshark/nginx/nginx.json) with
-`"isSecureRedirection": false`, so that no IED login is required. Keep in mind:
+`"isSecureRedirection": true`, so that an IED login is required. Browsers
+opening the app from the IED UI are already logged in, and the [cshargextcap
+Wireshark plugin](https://github.com/siemens/cshargextcap) logs in on its own
+since v1.1.0. Keep in mind:
 
 * `isSecureRedirection` only takes effect if the route's `headers` is valid
   JSON. However, valid JSON `headers` replace the IED's default proxy
   directives, so `headers` restates them, including `proxy_http_version 1.1`
   and the `Upgrade`/`Connection` headers that packetflix's capture WebSockets
   need.
+* never set `isSecureRedirection` to `false`, as this exposes Edgeshark's
+  capture service to anyone who can reach the IED.
 * `X-Forwarded-Prefix` must be set to `/edgeshark`, as otherwise the UI's base
   URL (and thus its capture links) picks up the query string the IED UI appends
   when opening the app.

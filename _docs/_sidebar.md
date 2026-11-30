@@ -20,6 +20,7 @@
   * [Web UI](capture-ui)
   * [Wireshark](capture-extcap)
   * [CLI](capture-cli)
+  * [Industrial Edge Login](iedlogin)
 * [Docker Desktop](docker-desktop)
 * [KinD](kind)
 * [Settings](settings)

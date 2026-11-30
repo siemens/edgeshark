@@ -75,9 +75,10 @@ wget -q --no-cache -O - \
 Finally, visit http://localhost:5001 (or :5500) and start looking around your
 container host virtual networking.
 
-If you want to live capture traffic using Wireshark, please [download the csharg
-extcap plugin](https://github.com/siemens/cshargextcap/releases) for the
-OS/distribution and install it. 
+If you want to live capture traffic using Wireshark, please [download the
+Containershark extcap plugin](https://github.com/siemens/cshargextcap/releases)
+for the OS/distribution and install it, see also the [cshargextcap
+installation instructions](https://siemens.github.io/cshargextcap/#/installation).
 
 ### Siemens Industrial Edge
 
@@ -95,14 +96,17 @@ are two different IE apps:
 4. deploy ... and enjoy!
 
 The Edgeshark app doesn't expose port 5001 on IEDs. Instead, open it via its app
-tile in the IED user interface, or at `https://<ied-address>/edgeshark/`. To
-allow starting captures from the UI and from Wireshark, this reverse proxy route
-does **not require an IED login**.
+tile in the IED user interface, or at `https://<ied-address>/edgeshark/`. This
+reverse proxy route **requires an IED login**, so log in to the IED user
+interface first.
 
-If you want to live capture traffic using Wireshark, please [download the csharg
-extcap plugin](https://github.com/siemens/cshargextcap/releases) for the
-OS/distribution and install it. Please also check the [cshargextcap installation
-instructions](https://github.com/siemens/cshargextcap?tab=readme-ov-file#installation),
+If you want to live capture traffic using Wireshark, please [download the
+Containershark extcap plugin](https://github.com/siemens/cshargextcap/releases)
+v1.1.0 or later for the OS/distribution and install it; it asks for your IED
+login when needed, see [Industrial Edge
+Login](https://siemens.github.io/edgeshark/#/iedlogin). Please also check the
+[cshargextcap installation
+instructions](https://siemens.github.io/cshargextcap/#/installation),
 especially for macOS users regarding the additional packetflix URL handler
 installation.
 

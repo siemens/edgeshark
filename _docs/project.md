@@ -26,7 +26,7 @@ Repository](https://github.com/siemens/packetflix)). It is exposed:
 
 - on plain Docker host deployments at HTTP port 5001,
 - on Industrial Edge devices at TLS port 443 via the device's reverse proxy at
-  `/edgeshark/`.
+  `/edgeshark/`, which requires an [IED login](iedlogin).
 
 Packetflix handles requests as follows:
 
@@ -39,14 +39,16 @@ Packetflix handles requests as follows:
 
 Remote packet capture is supported using the following clients:
 
-- csharg Extcap Plugin for Wireshark.
+- Containershark ("cshargextcap") Extcap Plugin for Wireshark; v1.1.0 or later
+  logs in to Industrial Edge devices when necessary.
 - `csharg` CLI: a command-line tool for discovering containers and running
-  packet captures from scripts, such as in test automation, et cetera.
+  packet captures from scripts, such as in test automation, et cetera. It
+  doesn't log in to Industrial Edge devices.
 
 ## Code Repositories
 
 - [edgeshark repository](https://github.com/siemens/edgeshark): this repository
-  consists of the app-related deployment files as well as the Github page.
+  consists of the app-related deployment files as well as this manual.
 - [ghostwire repository](https://github.com/siemens/ghostwire): container-aware
   virtual networking and network configuration discovery.
   - [mobydig repository](https://github.com/siemens/mobydig) resolves DNS names
@@ -56,8 +58,9 @@ Remote packet capture is supported using the following clients:
     IED core runtime version and the icons of the installed applications.
 - [packetflix repository](https://github.com/siemens/packetflix):
   container-aware packet capture and streaming.
-- [csharg capture plugin repository](https://github.com/siemens/cshargextcap):
-  capture plugin for Wireshark implementing Wireshark's so-called "external
-  capture plugin" API.
+- [cshargextcap capture plugin
+  repository](https://github.com/siemens/cshargextcap): Containershark capture
+  plugin for Wireshark implementing Wireshark's so-called "external capture
+  plugin" API, with its own [manual](https://siemens.github.io/cshargextcap).
 - [csharg repository](https://github.com/siemens/csharg): shared/reused code for
   working with the discovery and capture REST/websocket APIs.

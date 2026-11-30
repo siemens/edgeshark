@@ -1,14 +1,62 @@
 <!-- markdownlint-disable MD001 -->
 # FAQ
 
-### Error by extcap pipe
+## Industrial Edge Login
 
-This error is usually triggered by Edgeshark app versions before 2.9.0 when
-trying to start a capture from Edgeshark's UI while accessing it via an IED's
-_reverse proxy_.
+On Siemens Industrial Edge devices, Edgeshark requires an IED login for both its
+web UI and capturing; please see [Industrial Edge Login](iedlogin).
 
-> [!ATTENTION] Please update to the latest Edgeshark app, which supports
-> captures via the IED's reverse proxy at `https://`_ied-address_`/edgeshark/`.
+### Error by extcap pipe, or "401 Unauthorized"
+
+Capture plugin versions before 1.1.0 cannot log in to Industrial Edge devices,
+so starting a capture either from Edgeshark's UI or from Wireshark fails with
+"Error by extcap pipe" or "401 Unauthorized".
+
+> [!ATTENTION] Please update to the [latest capture
+> plugin](https://github.com/siemens/cshargextcap/releases/latest), v1.1.0 or
+> later, which asks for your IED login when necessary.
+
+### Opening the Edgeshark UI fails with "401 Unauthorized"
+
+You aren't logged in to your Industrial Edge device. Either open Edgeshark via
+its app tile in the IED user interface, or log in to the IED user interface
+first and then navigate to `https://`_ied-address_`/edgeshark/`.
+
+### Wireshark shows "⚠ login required – click Reload data"
+
+You've cancelled the login dialog of the capture plugin. Click the _refresh_
+button of the container list to log in again.
+
+### Wireshark asks for my IED login every time
+
+The capture plugin cannot use your OS keychain for keeping your device login,
+such as on Linux systems without desktop keyring like Ubuntu on Windows (WSL).
+See [Linux Without Desktop
+Keyring](https://siemens.github.io/cshargextcap/#/iedlogin?id=linux-without-desktop-keyring)
+for how to set up a keyring. On macOS, make sure to "Always Allow"
+`cshargextcap` to use its keychain entry after plugin updates.
+
+### No login dialog shows on Linux
+
+The capture plugin needs `zenity` (or `qarma`, `matedialog`), or `kdialog` on
+KDE Plasma desktops, for its login dialogs. Otherwise, logging in fails with "no
+login dialog available: install zenity, or kdialog on KDE Plasma desktops".
+Please install one of them using your distribution's package manager.
+
+### I log in to my IED via single sign-on
+
+For capturing, you need a local device user with a password, as the capture
+plugin logs in like the device's login page does, using a username and
+password.
+
+### Capturing or logging in fails with certificate errors
+
+Your IED most probably uses a certificate your desktop system doesn't trust.
+Either make your system trust the IED's certificate, or tick "⚠INSECURE⚠ Skip
+server certificate validation" in the plugin's capture configuration, which
+then applies to logging in too.
+
+## General
 
 ### Exposed host ports
 
@@ -40,6 +88,8 @@ Admittedly, we messed that one up and need to take classes on branding.
 - _Edgeshark_ then is the name of the Industrial Edge app.
 - wait, there's one thing more: _Packetflix_ is the packet capture streaming
   service.
+- and then there's _Containershark_ ("cshargextcap"), the capture plugin for
+  Wireshark.
 
 ### What is Packetflix?
 

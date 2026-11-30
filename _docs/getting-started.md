@@ -5,9 +5,9 @@
 1. two containerized 🛎 services named
    [Ghostwire](https://github.com/siemens/ghostwire) and
    [Packetflix](https://github.com/siemens/packetflix),
-2. and an _optional_ Wireshark ⚙️ [csharg external capture
-   plugin](https://github.com/siemens/cshargextcap) for live remote capture of
-   network traffic.
+2. and an _optional_ Wireshark ⚙️ [Containershark ("cshargextcap") external
+   capture plugin](https://github.com/siemens/cshargextcap) for live remote
+   capture of network traffic.
 
 ## Service Deployment
 
@@ -103,16 +103,17 @@ host virtual networking.
 4. Go to the catalog of your IEM and deploy/install the Edgeshark app onto your IED
    Industrial Edge Device(s).
 
-  > [!WARNING] The Edgeshark UI and services are exposed via your IED's reverse
-  > proxy at `https://`_ied-address_`/edgeshark/` **without requiring an IED
-  > login**. This is required in order to support initiating remote packet
-  > captures from the user interface and from Wireshark. (There's nothing we
-  > can do until the IED-OS starts supporting session hand-overs from a user
-  > web browser to an external application.)
+  > [!NOTE] The Edgeshark UI and services are exposed via your IED's reverse
+  > proxy at `https://`_ied-address_`/edgeshark/` and **require an IED
+  > login**. For capturing with Wireshark, the [capture
+  > plugin](getting-started?id=optional-capture-plugin) needs to be v1.1.0 or
+  > later, as it then asks for your IED login when necessary. Please see
+  > [Industrial Edge Login](iedlogin) for details.
 
-5. Click on or touch the Edgeshark app tile in the IED user interface, or
-   navigate your browser directly to `https://`_ied-address_`/edgeshark/`. You
-   should now see the "Edgeshark" user interface.
+5. Click on or touch the Edgeshark app tile in the IED user interface, or after
+   logging in to the IED user interface, navigate your browser directly to
+   `https://`_ied-address_`/edgeshark/`. You should now see the "Edgeshark"
+   user interface.
 
    > [!NOTE] Edgeshark doesn't expose port 5001 on IEDs anymore; please use the
    > IED's reverse proxy TLS port 443 instead.
@@ -124,8 +125,8 @@ Please see [Getting around](getting-around) for a tour of the user interface.
 Deploying Edgeshark creates the two services named packetflix and gostwire. On
 plain Docker host deployments, packetflix is exposed at HTTP **port 5001** on
 the host. On Industrial Edge devices, packetflix is instead only reachable at
-TLS **port 443** via the device's reverse proxy at `/edgeshark/`, as shown
-below.
+TLS **port 443** via the device's reverse proxy at `/edgeshark/`, which
+forwards only requests from users logged in to the device, as shown below.
 
 ```mermaid
 flowchart TB
@@ -142,7 +143,7 @@ flowchart TB
             packetflix -.-> gwport
             gwport --- gostwire
         end
-        rp["reverse proxy"]
+        rp["reverse proxy<br/>«requires IED login»"]
     end
 
     proxyport --- rp
@@ -151,10 +152,19 @@ flowchart TB
 
 ## Optional Capture Plugin
 
-Please note that you only need to install the external capture plugin
-"[cshargextcap](https://github.com/siemens/cshargextcap)" for Wireshark if you
-intend to live capture container network traffic. Otherwise, you can completely
-ignore this section.
+Please note that you only need to install the Containershark external capture
+plugin "[cshargextcap](https://github.com/siemens/cshargextcap)" for Wireshark
+if you intend to live capture container network traffic. Otherwise, you can
+completely ignore this section.
+
+> [!ATTENTION] For capturing from Siemens Industrial Edge devices, you need
+> cshargextcap **v1.1.0 or later**, as only these versions [log in to
+> Industrial Edge devices](iedlogin).
+
+Make sure that you have a sufficiently recent [Wireshark (64
+bit)](https://www.wireshark.org/download.html) installed on your desktop. At
+least version 3.0.2 or later is required, as otherwise the plugin won't work
+correctly due to bugs in Wireshark. Wireshark 4.x is also supported.
 
 <!-- tabs:start -->
 
@@ -163,17 +173,12 @@ ignore this section.
 We offer Windows 64 bit installers for both the `amd64` (`x86-64`) and `arm64`
 (Windows on Arm) platforms.
 
-1. Make sure that you have a sufficiently recent [Wireshark (64
-   bit)](https://wireshark.org) installed. At least version 3.0.2 or later is
-   required, as otherwise the plugin won't work correctly due to bugs in
-   Wireshark. Wireshark 4.x is also supported.
-
-2. [Download the latest Windows
+1. [Download the latest Windows
    installer](https://github.com/siemens/cshargextcap/releases/latest)
    `cshargextcap_*_windows_amd64_setup.exe` (or `…_arm64_setup.exe` for Windows
    on Arm) from the releases page of the siemens/cshargextcap project.
 
-3. Run the downloaded installer; it needs administrator rights and asks you to
+2. Run the downloaded installer; it needs administrator rights and asks you to
    accept the license before installing. The installer automatically locates
    your Wireshark installation and also registers the `packetflix:` URL
    handler.
@@ -181,7 +186,7 @@ We offer Windows 64 bit installers for both the `amd64` (`x86-64`) and `arm64`
    For unattended installation, run it with `/S`, optionally with `/D=<Wireshark
    extcap folder>`.
 
-4. In Edgeshark's web UI simply click on one of the Wireshark fin buttons to
+3. In Edgeshark's web UI simply click on one of the Wireshark fin buttons to
    start a Wireshark capture session.
 
 To uninstall, use Windows' "Apps & features".
@@ -189,7 +194,7 @@ To uninstall, use Windows' "Apps & features".
 #### **Linux 64bit**
 
 We offer distribution-specific packages in `.apk`, `.deb`, and `.rpm` formats
-for both `amd64` and `arm64` architectures.
+for both `amd64` and `arm64` architectures, as well as an Arch `PKGBUILD`.
 
 1. install Wireshark from your distribution repositories and allow it to be used
    by non-root users.
@@ -204,26 +209,32 @@ for both `amd64` and `arm64` architectures.
    non-root user in order to use the external capture plugin.
 3. log out of your session and then in again so that the new group assignment
    takes effect.
-4. [Download the latest plugin package](https://github.com/siemens/cshargextcap/releases/latest) suitable for your distribution and CPU architecture.
-5. install the downloaded plugin package.
-6. _optionally:_ start Wireshark to verify that the plugin was correctly
-   detected and queried: three new external capture targets should have been
-   added ("Docker host capture" and "packetflix:// remote cluster and container
-   host capture").
+4. [Download the latest plugin
+   package](https://github.com/siemens/cshargextcap/releases/latest) suitable
+   for your distribution and CPU architecture.
+5. install the downloaded plugin package as usual, for instance:
 
-   ![external capture plugins](_images/wireshark-linux-extcaps-list.png
-   ':class=scrshot')
-7. In Edgeshark's web UI simply click on one of the Wireshark fin buttons to
+   ```bash
+   sudo apt install ./cshargextcap_*_linux_amd64.deb
+   ```
+
+   The packages also register the `packetflix:` URL handler. For Arch, please
+   see [Installing on
+   Linux](https://siemens.github.io/cshargextcap/#/install-linux?id=arch) in the
+   cshargextcap manual.
+6. In Edgeshark's web UI simply click on one of the Wireshark fin buttons to
    start a Wireshark capture session.
+
+> [!NOTE] For logging in to Industrial Edge devices, the plugin needs `zenity`
+> or `kdialog` for its login dialogs; see [Industrial Edge
+> Login](iedlogin?id=linux).
 
 #### **macOS 64bit**
 
 We support both the `arm64` ("Apple Silicon") and `amd64` (Intel) architectures
 on macOS.
 
-1. install [Wireshark](https://www.wireshark.org/download.html) first.
-
-2. run in Terminal:
+1. run in Terminal:
 
    ```bash
    /bin/bash -c "$(curl -fsSL https://github.com/siemens/cshargextcap/releases/latest/download/macos-install-handler.sh)"
@@ -240,14 +251,32 @@ on macOS.
    that put the plugin into `Wireshark.app` and the handler into
    `/Applications`. Restart Wireshark afterwards if it was running.
 
-3. navigate to the Edgeshark web UI at `http://localhost:5001`.
+2. navigate to the Edgeshark web UI, such as at `http://localhost:5001`.
 
-4. click on a fin button to start a live packet capture using Wireshark.
+3. click on a fin button to start a live packet capture using Wireshark.
 
 To uninstall, delete `~/Applications/packetflix-handler.app` and
 `~/.local/lib/wireshark/extcap/cshargextcap`.
 
 <!-- tabs:end -->
+
+### Check Your Installation
+
+Start Wireshark. You should now see _two_ new network interfaces ❶ in the list
+of available network interfaces: "Docker host capture" and "packetflix".
+
+![Wireshark Network Interfaces List](_images/cs-ws-interfaces.png ':class=scrshot')
+
+> [!TIP] In case you don't see these interfaces:
+> 1. make sure that in the drop-down selector "x interfaces shown, x hidden" ❷
+>    you've enabled "External Capture" network interfaces.
+> 2. check that you've successfully installed the plugin in Wireshark's extcap
+>    folder; on macOS, that's your personal extcap folder
+>    `~/.local/lib/wireshark/extcap`. On Linux, ensure that the plugin binary is
+>    marked as "executable".
+
+For more details about the plugin, please see the [cshargextcap
+manual](https://siemens.github.io/cshargextcap).
 
 Please see [Capturing](capture) for how to capture container network traffic
 using Wireshark with Edgeshark.
