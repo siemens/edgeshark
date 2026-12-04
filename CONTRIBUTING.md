@@ -54,14 +54,22 @@ versions follow this scheme:
   ghostwire patch release, a packetflix update, or deployment fixes. Reset it
   to 0 when `X.Y` changes.
 
-The exact ghostwire and packetflix versions are automatically listed in the
-release notes. To add further release notes, use an annotated tag, for instance:
+The release notes consist of, in this order:
 
-```bash
-git tag -a v2.7.2 -m "Show IE app icons and titles" \
-    -m "Gostwire now gets a writable /tmp, needed for looking up IE app icons."
-git push origin v2.7.2
-```
+1. the notes for the upcoming release in
+   [`deployments/industrial-edge/release-notes.md`](deployments/industrial-edge/release-notes.md),
+   if not empty. Update this file before tagging each release, so that notes of
+   a previous release don't carry over.
+2. the annotation of the release tag, if any, for instance:
+
+   ```bash
+   git tag -a v2.7.2 -m "Show IE app icons and titles" \
+       -m "Gostwire now gets a writable /tmp, needed for looking up IE app icons."
+   git push origin v2.7.2
+   ```
+
+3. an automatically generated "OSS Images Versions" section listing the exact
+   ghostwire and packetflix image versions.
 
 The `arm64` app is derived on the fly from the same app template in
 [`deployments/industrial-edge/app/`](deployments/industrial-edge/app/), as IE

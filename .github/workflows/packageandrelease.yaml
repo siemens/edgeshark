@@ -21,6 +21,7 @@ jobs:
       TAG: ${{ github.ref_name }}
       APP_DIR: deployments/industrial-edge/app
       COMPOSE: deployments/industrial-edge/app/edgeshark/docker-compose.yml
+      RELEASE_NOTES: deployments/industrial-edge/release-notes.md
 
     steps:
       - name: Check out the repo
@@ -60,13 +61,19 @@ jobs:
           fi
 
           {
-            echo "Ghostwire $gw, Packetflix $pf."
+            if [[ -f "$RELEASE_NOTES" ]]; then
+              notes=$(<"$RELEASE_NOTES")
+              if [[ -n "${notes//[[:space:]]/}" ]]; then
+                printf '%s\n\n' "$notes"
+              fi
+            fi
             if [[ $(git cat-file -t "refs/tags/$TAG") == tag ]]; then
               annotation=$(git tag -l --format='%(contents:subject)%0a%0a%(contents:body)' "$TAG")
               if [[ -n "${annotation//[[:space:]]/}" ]]; then
-                printf '\n%s\n' "$annotation"
+                printf '%s\n\n' "$annotation"
               fi
             fi
+            printf '## OSS Images Versions\n\n- Ghostwire %s\n- Packetflix %s\n' "$gw" "$pf"
           } > release-notes.md
           cat release-notes.md
 
