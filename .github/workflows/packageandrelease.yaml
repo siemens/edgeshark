@@ -73,7 +73,9 @@ jobs:
                 printf '%s\n\n' "$annotation"
               fi
             fi
-            printf '## OSS Images Versions\n\n- Ghostwire %s\n- Packetflix %s\n' "$gw" "$pf"
+            # The IEM renders the release notes as Markdown in a small
+            # scrollable box, where headings come out oversized.
+            printf '**OSS Images Versions**\n\n- Ghostwire %s\n- Packetflix %s\n' "$gw" "$pf"
           } > release-notes.md
           cat release-notes.md
 
